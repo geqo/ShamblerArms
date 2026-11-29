@@ -228,4 +228,40 @@ namespace ShamblerArms.Shamblers
             __result = MeleeAttackJob(__instance, pawn, target);
         }
     }
+
+    /// <summary>
+    /// Remember the weapon a pawn dropped when it died or went down, so its shambler can pick it
+    /// back up. Vanilla mindState.droppedWeapon is cleared on death. Runs first: a keep-gear prefix
+    /// (ours or Non Uno Pinata's) may skip the original; the postfix sees whether it actually dropped.
+    /// </summary>
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.DropAndForbidEverything))]
+    public static class Pawn_DropAndForbidEverything_RememberWeapon_Patch
+    {
+        public static bool Prepare() => ModsConfig.AnomalyActive;
+
+        [HarmonyPriority(Priority.First)]
+        public static void Prefix(Pawn __instance, out ThingWithComps __state) =>
+            __state = __instance.equipment?.Primary;
+
+        public static void Postfix(Pawn __instance, ThingWithComps __state)
+        {
+            if (__state == null || !(__instance.Dead || __instance.Downed))
+                return;
+            if (__instance.equipment?.Primary == __state || __state.Destroyed || !__state.Spawned)
+                return;
+            ShamblerArmsGameComponent.Instance?.RememberDroppedWeapon(__instance, __state);
+        }
+    }
+
+    [HarmonyPatch(typeof(Pawn_EquipmentTracker), nameof(Pawn_EquipmentTracker.AddEquipment))]
+    public static class Pawn_EquipmentTracker_AddEquipment_Patch
+    {
+        public static bool Prepare() => ModsConfig.AnomalyActive;
+
+        public static void Postfix(Pawn_EquipmentTracker __instance, ThingWithComps newEq)
+        {
+            if (__instance.Primary == newEq)
+                ShamblerArmsGameComponent.Instance?.Forget(__instance.pawn);
+        }
+    }
 }

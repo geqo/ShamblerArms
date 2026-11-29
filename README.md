@@ -7,13 +7,18 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 ## Features
 
-1. **Dead and downed pawns keep their gear.** Weapons and inventory stay on the pawn or corpse
-   (four toggles in the mod settings, all on by default). Whatever the pawn was carrying in
-   its hands still falls. Use the vanilla Strip order to take the gear off.
+1. **Dead and downed pawns can keep their gear (per save).** New games drop items like vanilla.
+   Saves made with earlier versions of the mod keep the old behaviour: weapons and inventory stay
+   on the pawn or corpse. The toggle is stored in the save and shown in the mod settings while a
+   game is loaded; four more toggles (all on by default) fine-tune it for saves where it is on.
+   Whatever the pawn was carrying in its hands still falls. Use the vanilla Strip order to take
+   the gear off. If you want gear to stay on bodies in a new game, turn the toggle on or use
+   Non Uno Pinata.
    Vanilla behaviour is kept for gladiator duels (the ritual needs the loser's weapon to drop),
    pawns in bed, `destroyGearOnDrop` pawn kinds, and pawns inside containers or off the map.
    If **Non Uno Pinata** is active, this whole part is switched off (its patches are not applied).
-2. **Armed shamblers.** A shambler raised from an armed pawn can keep its weapon.
+2. **Armed shamblers.** A shambler raised from an armed pawn can keep its weapon, and if the
+   weapon fell when the pawn died or went down, it picks its own weapon back up.
    No weapons are handed out: shamblers spawned by events arrive unarmed, as in vanilla.
 3. **Shambler intellect** is a hediff, `ShamblerArms_Intellect`, shown on the Health tab.
    It is rolled once, when the shambler rises: `level ± spread` from the mod settings.
@@ -21,16 +26,18 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 | Intellect | Tier | What it can do |
 |---|---|---|
 | < 25% | mindless | vanilla: drops its weapon |
-| 25%+ | brawler | keeps melee weapons; +5% consciousness |
-| 50%+ | gunner | keeps any weapon, finds a firing position within 12 cells without cover; Shooting skill = the living pawn's skill × intellect; +10% consciousness |
+| 25%+ | brawler | keeps melee weapons, picks up its own melee weapon; +5% consciousness |
+| 50%+ | gunner | keeps any weapon, picks up its own weapon, finds a firing position within 12 cells without cover; Shooting skill = the living pawn's skill × intellect; +10% consciousness |
 | 75%+ | tactician | uses firing positions at full weapon range and takes cover; picks up the best weapon within the search radius (default 6 cells × sight); +15% consciousness |
 
 Tier thresholds and consciousness bonuses live in `Defs/HediffDefs/ShamblerIntellect.xml`.
 A gunner with a firearm and no firing position charges into melee instead of wandering off.
 Player-owned shamblers don't take weapons from stockpiles or forbidden ones.
 
-**Weapon pickup.** The shambler takes the best weapon within the radius, not the closest one:
-a firearm beats a melee weapon, and between equals the closer one wins. The radius is
+**Weapon pickup.** A tactician takes the best weapon within the radius, not the closest one:
+a firearm beats a melee weapon, and between equals the closer one wins. Brawlers and gunners
+take only the weapon they dropped themselves when they died or went down (brawlers only if it
+is a melee weapon), within the same radius. The radius is
 multiplied by sight (0..1): damaged or missing eyes shrink it, and a blind shambler picks
 nothing up.
 
@@ -58,17 +65,20 @@ compile-time only). `0Harmony.dll` is not shipped: the Harmony mod provides it (
 
 | File | Patches |
 |---|---|
-| `KeepGear/KeepGearPatches.cs` | `Pawn.Kill` and `Pawn_HealthTracker.MakeDowned` mark a scope; a prefix on `Pawn.DropAndForbidEverything` keeps the gear inside that scope; `Pawn_EquipmentTracker.Notify_PawnSpawned` no longer drops a downed pawn's weapon |
-| `Shamblers/ShamblerPatches.cs` | `Pawn_MutantTracker.Turn` (roll intellect), `HandleEquipment` (keep the weapon), `Pawn_HealthTracker.AddHediff` (drop the weapon after losing hands), `SkillRecord.GetLevel` (Shooting skill), `JobGiver_ShamblerFight.TryFindShootingPosition` / `TryGiveJob`, `JobDriver_Wait.CheckForAutoAttack` (vanilla never lets shamblers shoot from a firing position) |
+| `ShamblerArmsGameComponent.cs` | per-save keep-gear toggle (absent in old saves → on, new games → off) and each pawn's dropped weapon |
+| `KeepGear/KeepGearPatches.cs` | `Pawn.Kill` and `Pawn_HealthTracker.MakeDowned` mark a scope; a prefix on `Pawn.DropAndForbidEverything` keeps the gear inside that scope; `Pawn_EquipmentTracker.Notify_PawnSpawned` no longer drops a downed pawn's weapon. Only while the save's toggle is on |
+| `Shamblers/ShamblerPatches.cs` | `Pawn_MutantTracker.Turn` (roll intellect), `HandleEquipment` (keep the weapon), `Pawn_HealthTracker.AddHediff` (drop the weapon after losing hands), `SkillRecord.GetLevel` (Shooting skill), `JobGiver_ShamblerFight.TryFindShootingPosition` / `TryGiveJob`, `JobDriver_Wait.CheckForAutoAttack` (vanilla never lets shamblers shoot from a firing position), `Pawn.DropAndForbidEverything` / `Pawn_EquipmentTracker.AddEquipment` (remember and forget the pawn's dropped weapon) |
 | `Shamblers/ShamblerBody.cs` | working hands, hands needed per weapon, sight factor |
 | `Shamblers/ShamblerThinkNodes.cs` | tier condition and weapon pickup |
-| `Defs/ThinkTreeDefs`, `Patches/ShamblerSwarm.xml` | weapon pickup for lone shamblers (`Shambler_PreMain` insert tag) and for swarms (`ShamblerSwarm` duty) |
+| `Defs/ThinkTreeDefs`, `Patches/ShamblerSwarm.xml` | weapon pickup (tacticians: best nearby; brawlers and gunners: their own) for lone shamblers (`Shambler_PreMain` insert tag) and for swarms (`ShamblerSwarm` duty) |
 | `Languages/English`, `Languages/Russian` | settings text, intellect hediff and tier names |
 
 ## In-game test checklist (dev mode)
 
-- [ ] Kill a colonist or a raider with a weapon: weapon and inventory stay on the corpse, Strip removes them.
-- [ ] Down a pawn: the weapon stays with it, including after save and load.
+- [ ] New game: killed and downed pawns drop items like vanilla; the mod settings show the per-save toggle.
+- [ ] Old save (or toggle on): kill a colonist or a raider with a weapon: weapon and inventory stay on the corpse, Strip removes them.
+- [ ] Toggle on: down a pawn: the weapon stays with it, including after save and load.
+- [ ] New game: a brawler raised from a pawn that dropped a sword picks the sword back up; a gunner picks up its own rifle; neither takes other weapons.
 - [ ] Gladiator duel (Ideology): the loser's weapon drops.
 - [ ] Raise a shambler from an armed corpse (dev: Resurrect as shambler) at 0% / 30% / 60% / 90% intellect: tier and behaviour match the table.
 - [ ] A gunner with a rifle shoots, and charges into melee when it has no line of fire.

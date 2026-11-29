@@ -17,6 +17,15 @@
             <li Class="ShamblerArms.JobGiver_ShamblerPickUpWeapon" />
           </subNodes>
         </li>
+        <li Class="ShamblerArms.ThinkNode_ConditionalShamblerTier">
+          <minTier>Brawler</minTier>
+          <maxTier>Gunner</maxTier>
+          <subNodes>
+            <li Class="ShamblerArms.JobGiver_ShamblerPickUpWeapon">
+              <ownWeaponOnly>true</ownWeaponOnly>
+            </li>
+          </subNodes>
+        </li>
       </value>
     </match>
   </Operation>

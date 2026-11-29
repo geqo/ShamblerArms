@@ -77,7 +77,7 @@ namespace ShamblerArms.KeepGear
         public static bool Prefix(Pawn __instance, bool keepInventoryAndEquipmentIfInBed, bool rememberPrimary)
         {
             DropScope scope = DropScope.Current;
-            if (scope.reason == DropReason.None || scope.pawn != __instance || scope.vanilla)
+            if (scope.reason == DropReason.None || scope.pawn != __instance || scope.vanilla || !ShamblerArmsGameComponent.KeepGearActive)
                 return true;
 
             ShamblerArmsSettings s = ShamblerArmsMod.Settings;
@@ -123,7 +123,7 @@ namespace ShamblerArms.KeepGear
         public static bool Prefix(Pawn_EquipmentTracker __instance)
         {
             Pawn pawn = __instance.pawn;
-            if (pawn == null || pawn.kindDef.destroyGearOnDrop)
+            if (pawn == null || pawn.kindDef.destroyGearOnDrop || !ShamblerArmsGameComponent.KeepGearActive)
                 return true;
             return !ShamblerArmsMod.Settings.keepEquipmentOnDowned;
         }

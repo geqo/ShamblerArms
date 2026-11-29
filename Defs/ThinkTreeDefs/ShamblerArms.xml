@@ -5,10 +5,23 @@
     <defName>ShamblerArms_PickUpWeapon</defName>
     <insertTag>Shambler_PreMain</insertTag>
     <insertPriority>100</insertPriority>
-    <thinkRoot Class="ShamblerArms.ThinkNode_ConditionalShamblerTier">
-      <minTier>Tactician</minTier>
+    <thinkRoot Class="ThinkNode_Priority">
       <subNodes>
-        <li Class="ShamblerArms.JobGiver_ShamblerPickUpWeapon" />
+        <li Class="ShamblerArms.ThinkNode_ConditionalShamblerTier">
+          <minTier>Tactician</minTier>
+          <subNodes>
+            <li Class="ShamblerArms.JobGiver_ShamblerPickUpWeapon" />
+          </subNodes>
+        </li>
+        <li Class="ShamblerArms.ThinkNode_ConditionalShamblerTier">
+          <minTier>Brawler</minTier>
+          <maxTier>Gunner</maxTier>
+          <subNodes>
+            <li Class="ShamblerArms.JobGiver_ShamblerPickUpWeapon">
+              <ownWeaponOnly>true</ownWeaponOnly>
+            </li>
+          </subNodes>
+        </li>
       </subNodes>
     </thinkRoot>
   </ThinkTreeDef>

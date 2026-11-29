@@ -41,6 +41,12 @@ namespace ShamblerArms
 
             if (ShamblerArmsMod.OwnKeepGearActive)
             {
+                ShamblerArmsGameComponent game = Current.ProgramState == ProgramState.Playing ? ShamblerArmsGameComponent.Instance : null;
+                if (game != null)
+                    list.CheckboxLabeled("ShamblerArms_KeepGearThisSave".Translate(), ref game.keepGear, "ShamblerArms_KeepGearThisSaveTip".Translate());
+                else
+                    list.Label("ShamblerArms_KeepGearPerSave".Translate());
+                list.Label("ShamblerArms_KeepGearDetails".Translate());
                 list.CheckboxLabeled("ShamblerArms_KeepEquipmentOnDeath".Translate(), ref keepEquipmentOnDeath);
                 list.CheckboxLabeled("ShamblerArms_KeepInventoryOnDeath".Translate(), ref keepInventoryOnDeath);
                 list.CheckboxLabeled("ShamblerArms_KeepEquipmentOnDowned".Translate(), ref keepEquipmentOnDowned);

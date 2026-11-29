@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ShamblerArms_KeepGearHeader>Погибшие и недееспособные</ShamblerArms_KeepGearHeader>
+  <ShamblerArms_KeepGearThisSave>В этом сохранении погибшие и недееспособные не роняют вещи</ShamblerArms_KeepGearThisSave>
+  <ShamblerArms_KeepGearThisSaveTip>Хранится в сохранении. В новых играх выключено (вещи выпадают как в ванили), в сохранениях со старых версий мода — включено.</ShamblerArms_KeepGearThisSaveTip>
+  <ShamblerArms_KeepGearPerSave>Сохранение вещей настраивается для каждого сохранения отдельно — загрузите игру, чтобы изменить. В новых играх вещи выпадают как в ванили, в сохранениях со старых версий мода всё работает по-прежнему.</ShamblerArms_KeepGearPerSave>
+  <ShamblerArms_KeepGearDetails>Если в сохранении вещи не выпадают:</ShamblerArms_KeepGearDetails>
   <ShamblerArms_KeepEquipmentOnDeath>Погибшие не роняют оружие</ShamblerArms_KeepEquipmentOnDeath>
   <ShamblerArms_KeepInventoryOnDeath>Погибшие не роняют инвентарь</ShamblerArms_KeepInventoryOnDeath>
   <ShamblerArms_KeepEquipmentOnDowned>Недееспособные не роняют оружие</ShamblerArms_KeepEquipmentOnDowned>
@@ -13,8 +17,8 @@
   <ShamblerArms_IntellectSpread>Разброс: ±{0}</ShamblerArms_IntellectSpread>
   <ShamblerArms_IntellectSpreadTip>Каждый шамблер получает случайное значение в пределах «уровень ± разброс». Действует на шамблеров, поднятых после изменения.</ShamblerArms_IntellectSpreadTip>
   <ShamblerArms_IntellectRange>Новые шамблеры: от {0} до {1}</ShamblerArms_IntellectRange>
-  <ShamblerArms_TierHelp>Меньше 25 %: безмозглый, бросает оружие. От 25 %: громила, оставляет оружие ближнего боя. От 50 %: стрелок, стреляет с близкой дистанции. От 75 %: тактик, ищет укрытия и подбирает оружие по пути.</ShamblerArms_TierHelp>
+  <ShamblerArms_TierHelp>Меньше 25 %: безмозглый, бросает оружие. От 25 %: громила, оставляет оружие ближнего боя и подбирает своё, если выронил. От 50 %: стрелок, подбирает и своё огнестрельное, стреляет с близкой дистанции. От 75 %: тактик, ищет укрытия и подбирает лучшее оружие по пути.</ShamblerArms_TierHelp>
   <ShamblerArms_PickupRadius>Радиус поиска оружия: {0} клет.</ShamblerArms_PickupRadius>
-  <ShamblerArms_PickupRadiusTip>Тактик подбирает лучшее оружие в этом радиусе. Радиус уменьшается пропорционально зрению: с повреждёнными или отсутствующими глазами шамблер видит меньше, слепой не подбирает ничего.</ShamblerArms_PickupRadiusTip>
+  <ShamblerArms_PickupRadiusTip>Тактик подбирает лучшее оружие в этом радиусе, громила и стрелок — только своё. Радиус уменьшается пропорционально зрению: с повреждёнными или отсутствующими глазами шамблер видит меньше, слепой не подбирает ничего.</ShamblerArms_PickupRadiusTip>
   <ShamblerArms_HandsHelp>Чтобы держать оружие, нужна рабочая рука с кистью, для двуручного — две (винтовки, луки, копья, молоты). Если рук не хватает, шамблер бросает оружие при подъёме, не подбирает новое и роняет то, что держит, если теряет руку или кисть в бою.</ShamblerArms_HandsHelp>
 </LanguageData>
