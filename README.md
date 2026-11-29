@@ -28,7 +28,7 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 | < 25% | mindless | vanilla: drops its weapon |
 | 25%+ | brawler | keeps melee weapons, picks up its own melee weapon; +5% consciousness |
 | 50%+ | gunner | keeps any weapon, picks up its own weapon, finds a firing position within 12 cells without cover; Shooting skill = the living pawn's skill × intellect; +10% consciousness |
-| 75%+ | tactician | uses firing positions at full weapon range and takes cover; picks up the best weapon within the search radius (default 6 cells × sight); +15% consciousness |
+| 75%+ | tactician | uses firing positions at full weapon range and takes cover from targets that can shoot back; picks up the best weapon within the search radius (default 6 cells × sight); +15% consciousness |
 
 Tier thresholds and consciousness bonuses live in `Defs/HediffDefs/ShamblerIntellect.xml`.
 A gunner with a firearm and no firing position charges into melee instead of wandering off.

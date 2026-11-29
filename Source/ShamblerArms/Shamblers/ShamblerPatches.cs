@@ -151,10 +151,21 @@ namespace ShamblerArms.Shamblers
                 target = target,
                 verb = verb,
                 maxRangeFromTarget = tactician ? verb.EffectiveRange : Mathf.Min(verb.EffectiveRange, ShamblerIntellect.GunnerMaxRange),
-                wantCoverFromTarget = tactician && verb.EffectiveRange > 5f
+                wantCoverFromTarget = tactician && verb.EffectiveRange > 5f && CanShootBack(target)
             };
             __result = CastPositionFinder.TryFindCastPosition(request, out dest);
             return false;
+        }
+
+        /// <summary>Cover only matters against targets that can shoot: armed pawns and turrets.</summary>
+        private static bool CanShootBack(Thing target)
+        {
+            if (target is Building_Turret)
+                return true;
+            if (!(target is Pawn p) || p.Downed)
+                return false;
+            Verb verb = p.CurrentEffectiveVerb;
+            return verb != null && !verb.verbProps.IsMeleeAttack;
         }
     }
 
