@@ -26,7 +26,7 @@ Items drop like in vanilla in new games and in saves the mod is added to. Saves 
 With Anomaly: shamblers raised from armed pawns keep their weapons. Each shambler gets an intellect level (global setting plus random spread) that decides what it can do:
 - mindless: vanilla, weapon is dropped;
 - brawler: keeps its melee weapon or picks it back up;
-- gunner: keeps its weapon of any kind or picks it back up, shoots from short range;
+- gunner: keeps its weapon of any kind or picks it back up, shoots from short range and notices targets as far as its gun reaches;
 - tactician: looks for firing positions and, against armed targets, cover; picks up the best weapon it sees nearby.
 A shambler needs working hands to hold a weapon (two for two-handed ones), and sees fewer weapons with damaged eyes.
 
@@ -38,7 +38,7 @@ Want gear to stay on bodies? Turn the per-save toggle on, or use Non Uno Pinata:
 С Anomaly: шамблеры, поднятые из вооружённых пешек, оставляют оружие. У каждого шамблера свой интеллект (общий уровень из настроек плюс случайный разброс), и от него зависит, что он умеет:
 - безмозглый: как в ванили, бросает оружие;
 - громила: оставляет своё оружие ближнего боя или подбирает его обратно;
-- стрелок: оставляет своё оружие любого типа или подбирает его обратно, стреляет с близкой дистанции;
+- стрелок: оставляет своё оружие любого типа или подбирает его обратно, стреляет с близкой дистанции и замечает цели на всю дальность оружия;
 - тактик: ищет позицию для стрельбы, а от вооружённых целей — укрытие; подбирает лучшее оружие рядом.
 Чтобы держать оружие, нужны рабочие руки (для двуручного — две), а с повреждёнными глазами шамблер видит меньше оружия вокруг.
 

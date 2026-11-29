@@ -125,6 +125,32 @@ namespace ShamblerArms.Shamblers
     }
 
     /// <summary>
+    /// Vanilla shamblers notice targets within 20 cells. Gunner+ with a longer-range gun notice
+    /// them within the gun's range instead, so they don't outshoot their own awareness.
+    /// </summary>
+    [HarmonyPatch(typeof(MutantUtility), nameof(MutantUtility.FindShamblerTarget))]
+    public static class MutantUtility_FindShamblerTarget_Patch
+    {
+        private const float VanillaRadius = 20f;
+
+        public static bool Prepare() => ModsConfig.AnomalyActive;
+
+        public static bool Prefix(Pawn pawn, ref Thing __result)
+        {
+            if (ShamblerIntellect.TierOf(pawn, assign: false) < ShamblerTier.Gunner)
+                return true;
+            Verb verb = pawn.equipment?.Primary?.def.IsRangedWeapon == true ? pawn.CurrentEffectiveVerb : null;
+            if (verb == null || verb.verbProps.IsMeleeAttack || verb.EffectiveRange <= VanillaRadius)
+                return true;
+
+            var flags = TargetScanFlags.NeedLOSToPawns | TargetScanFlags.NeedReachable | TargetScanFlags.NeedThreat | TargetScanFlags.NeedAutoTargetable;
+            __result = (Thing)AttackTargetFinder.BestAttackTarget(pawn, flags, null, 0f, verb.EffectiveRange, default(IntVec3), float.MaxValue,
+                canBashDoors: true, canTakeTargetsCloserThanEffectiveMinRange: true, canBashFences: true);
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Vanilla shamblers never look for a firing position. Gunners get a short-range position
     /// without cover, Tacticians get the regular raider logic.
     /// </summary>

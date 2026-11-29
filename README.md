@@ -32,6 +32,7 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 Tier thresholds and consciousness bonuses live in `Defs/HediffDefs/ShamblerIntellect.xml`.
 A gunner with a firearm and no firing position charges into melee instead of wandering off.
+Gunners and tacticians with a gun that outranges the vanilla 20-cell awareness notice targets within the gun's range.
 Player-owned shamblers don't take weapons from stockpiles, nor forbidden ones (except their own
 dropped weapon).
 
