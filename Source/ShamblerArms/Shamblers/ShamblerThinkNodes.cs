@@ -8,40 +8,25 @@ namespace ShamblerArms
     public class ThinkNode_ConditionalShamblerTier : ThinkNode_Conditional
     {
         public ShamblerTier minTier = ShamblerTier.Tactician;
-        public ShamblerTier maxTier = ShamblerTier.Tactician;
 
         public override ThinkNode DeepCopy(bool resolve = true)
         {
             var copy = (ThinkNode_ConditionalShamblerTier)base.DeepCopy(resolve);
             copy.minTier = minTier;
-            copy.maxTier = maxTier;
             return copy;
         }
 
-        protected override bool Satisfied(Pawn pawn)
-        {
-            ShamblerTier tier = ShamblerIntellect.TierOf(pawn);
-            return tier >= minTier && tier <= maxTier;
-        }
+        protected override bool Satisfied(Pawn pawn) => ShamblerIntellect.TierOf(pawn) >= minTier;
     }
 
     /// <summary>
     /// Picks up the best weapon it can see nearby — not the closest one, so a shambler doesn't
     /// grab a sword and then walk on to the SMG next to it. Ranged beats melee; ties go to the closer.
     /// Radius = setting × sight (no eyes, no pickup). Needs enough working hands for the weapon.
-    /// With ownWeaponOnly, considers only the weapon the pawn dropped when it died or went down.
+    /// Below Tactician, only the weapon the pawn dropped when it died or went down.
     /// </summary>
     public class JobGiver_ShamblerPickUpWeapon : ThinkNode_JobGiver
     {
-        public bool ownWeaponOnly;
-
-        public override ThinkNode DeepCopy(bool resolve = true)
-        {
-            var copy = (JobGiver_ShamblerPickUpWeapon)base.DeepCopy(resolve);
-            copy.ownWeaponOnly = ownWeaponOnly;
-            return copy;
-        }
-
         protected override Job TryGiveJob(Pawn pawn)
         {
             if (pawn.equipment == null || !pawn.Spawned || pawn.Downed)
@@ -60,7 +45,7 @@ namespace ShamblerArms
             float radiusSq = radius * radius;
 
             bool playerOwned = pawn.Faction == Faction.OfPlayer;
-            if (ownWeaponOnly)
+            if (tier < ShamblerTier.Tactician)
                 return OwnWeaponJob(pawn, tier, currentScore, radiusSq, playerOwned);
 
             Thing best = null;

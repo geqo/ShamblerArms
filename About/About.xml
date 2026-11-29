@@ -21,7 +21,7 @@
     <li>avilmask.NonUnoPinata</li>
   </loadAfter>
   <description>[EN]
-Items drop like in vanilla in new games. Saves made with earlier versions of the mod keep the old behaviour: dead and downed pawns keep their weapons and inventory (strip them the vanilla way). This is a per-save toggle in the mod settings.
+Items drop like in vanilla in new games and in saves the mod is added to. Saves made with earlier versions of the mod keep the old behaviour: dead and downed pawns keep their weapons and inventory (strip them the vanilla way). This is a per-save toggle in the mod settings.
 
 With Anomaly: shamblers raised from armed pawns keep their weapons. Each shambler gets an intellect level (global setting plus random spread) that decides what it can do:
 - mindless: vanilla, weapon is dropped;
@@ -30,10 +30,10 @@ With Anomaly: shamblers raised from armed pawns keep their weapons. Each shamble
 - tactician: looks for firing positions and cover, picks up the best weapon it sees nearby.
 A shambler needs working hands to hold a weapon (two for two-handed ones), and sees fewer weapons with damaged eyes.
 
-Want gear to stay on bodies? Use Non Uno Pinata: when it is active, its item handling is used and this mod's own item-keeping is switched off.
+Want gear to stay on bodies? Turn the per-save toggle on, or use Non Uno Pinata: when it is active, its item handling is used and this mod's own item-keeping is switched off.
 
 [RU]
-В новых играх вещи выпадают как в ванили. В сохранениях со старых версий мода всё работает по-прежнему: погибшие и недееспособные пешки не роняют оружие и инвентарь (снимать — обычным «Раздеть»). Это переключается в настройках мода отдельно для каждого сохранения.
+В новых играх и в сохранениях, куда мод добавлен позже, вещи выпадают как в ванили. В сохранениях, сделанных на прежних версиях мода, всё работает по-старому: погибшие и недееспособные пешки не роняют оружие и инвентарь (снимать — обычным «Раздеть»). Это переключается в настройках мода отдельно для каждого сохранения.
 
 С Anomaly: шамблеры, поднятые из вооружённых пешек, оставляют оружие. У каждого шамблера свой интеллект (общий уровень из настроек плюс случайный разброс), и от него зависит, что он умеет:
 - безмозглый: как в ванили, бросает оружие;
@@ -42,5 +42,5 @@ Want gear to stay on bodies? Use Non Uno Pinata: when it is active, its item han
 - тактик: ищет позицию для стрельбы и укрытия, подбирает лучшее оружие рядом.
 Чтобы держать оружие, нужны рабочие руки (для двуручного — две), а с повреждёнными глазами шамблер видит меньше оружия вокруг.
 
-Хотите, чтобы вещи оставались на телах? Поставьте Non Uno Pinata: если он включён, предметами управляет он, а своя логика мода отключается.</description>
+Хотите, чтобы вещи оставались на телах? Включите это в настройках для сохранения или поставьте Non Uno Pinata: если он включён, предметами управляет он, а своя логика мода отключается.</description>
 </ModMetaData>

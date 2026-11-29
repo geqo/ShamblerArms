@@ -261,7 +261,7 @@ namespace ShamblerArms.Shamblers
         public static void Postfix(Pawn_EquipmentTracker __instance, ThingWithComps newEq)
         {
             if (__instance.Primary == newEq)
-                ShamblerArmsGameComponent.Instance?.Forget(__instance.pawn);
+                ShamblerArmsGameComponent.Instance?.Notify_Equipped(__instance.pawn, newEq);
         }
     }
 }

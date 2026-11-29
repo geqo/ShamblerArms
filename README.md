@@ -7,9 +7,9 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 ## Features
 
-1. **Dead and downed pawns can keep their gear (per save).** New games drop items like vanilla.
-   Saves made with earlier versions of the mod keep the old behaviour: weapons and inventory stay
-   on the pawn or corpse. The toggle is stored in the save and shown in the mod settings while a
+1. **Dead and downed pawns can keep their gear (per save).** New games, and saves the mod is
+   added to, drop items like vanilla. Saves made with earlier versions of the mod keep the old
+   behaviour: weapons and inventory stay on the pawn or corpse. The toggle is stored in the save and shown in the mod settings while a
    game is loaded; four more toggles (all on by default) fine-tune it for saves where it is on.
    Whatever the pawn was carrying in its hands still falls. Use the vanilla Strip order to take
    the gear off. If you want gear to stay on bodies in a new game, turn the toggle on or use
@@ -32,7 +32,7 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 Tier thresholds and consciousness bonuses live in `Defs/HediffDefs/ShamblerIntellect.xml`.
 A gunner with a firearm and no firing position charges into melee instead of wandering off.
-Player-owned shamblers don't take weapons from stockpiles or forbidden ones.
+Player-owned shamblers don't take weapons from stockpiles or forbidden ones, except their own dropped weapon.
 
 **Weapon pickup.** A tactician takes the best weapon within the radius, not the closest one:
 a firearm beats a melee weapon, and between equals the closer one wins. Brawlers and gunners
@@ -65,7 +65,7 @@ compile-time only). `0Harmony.dll` is not shipped: the Harmony mod provides it (
 
 | File | Patches |
 |---|---|
-| `ShamblerArmsGameComponent.cs` | per-save keep-gear toggle (absent in old saves → on, new games → off) and each pawn's dropped weapon |
+| `ShamblerArmsGameComponent.cs` | per-save keep-gear toggle (on for saves made with earlier versions of the mod, detected from the save's mod list; off for new games and saves the mod is added to) and each pawn's dropped weapon |
 | `KeepGear/KeepGearPatches.cs` | `Pawn.Kill` and `Pawn_HealthTracker.MakeDowned` mark a scope; a prefix on `Pawn.DropAndForbidEverything` keeps the gear inside that scope; `Pawn_EquipmentTracker.Notify_PawnSpawned` no longer drops a downed pawn's weapon. Only while the save's toggle is on |
 | `Shamblers/ShamblerPatches.cs` | `Pawn_MutantTracker.Turn` (roll intellect), `HandleEquipment` (keep the weapon), `Pawn_HealthTracker.AddHediff` (drop the weapon after losing hands), `SkillRecord.GetLevel` (Shooting skill), `JobGiver_ShamblerFight.TryFindShootingPosition` / `TryGiveJob`, `JobDriver_Wait.CheckForAutoAttack` (vanilla never lets shamblers shoot from a firing position), `Pawn.DropAndForbidEverything` / `Pawn_EquipmentTracker.AddEquipment` (remember and forget the pawn's dropped weapon) |
 | `Shamblers/ShamblerBody.cs` | working hands, hands needed per weapon, sight factor |
@@ -78,6 +78,8 @@ compile-time only). `0Harmony.dll` is not shipped: the Harmony mod provides it (
 - [ ] New game: killed and downed pawns drop items like vanilla; the mod settings show the per-save toggle.
 - [ ] Old save (or toggle on): kill a colonist or a raider with a weapon: weapon and inventory stay on the corpse, Strip removes them.
 - [ ] Toggle on: down a pawn: the weapon stays with it, including after save and load.
+- [ ] New game: kill an armed pawn, save, load, raise it as a shambler (brawler/gunner): it picks up its own weapon, no "Null key" error in the log.
+- [ ] Add the mod to a vanilla save: items drop like vanilla, the per-save toggle is off.
 - [ ] New game: a brawler raised from a pawn that dropped a sword picks the sword back up; a gunner picks up its own rifle; neither takes other weapons.
 - [ ] Gladiator duel (Ideology): the loser's weapon drops.
 - [ ] Raise a shambler from an armed corpse (dev: Resurrect as shambler) at 0% / 30% / 60% / 90% intellect: tier and behaviour match the table.

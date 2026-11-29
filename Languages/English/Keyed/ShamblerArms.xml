@@ -2,8 +2,8 @@
 <LanguageData>
   <ShamblerArms_KeepGearHeader>Dead and downed pawns</ShamblerArms_KeepGearHeader>
   <ShamblerArms_KeepGearThisSave>Keep gear on dead and downed pawns in this save</ShamblerArms_KeepGearThisSave>
-  <ShamblerArms_KeepGearThisSaveTip>Stored in the save. New games start with it off (items drop like in vanilla); saves made with earlier versions of the mod start with it on.</ShamblerArms_KeepGearThisSaveTip>
-  <ShamblerArms_KeepGearPerSave>Keeping gear is set per save: load a game to change it. New games drop items like in vanilla; saves from earlier versions of the mod keep the old behaviour.</ShamblerArms_KeepGearPerSave>
+  <ShamblerArms_KeepGearThisSaveTip>Stored in the save. New games and saves the mod is added to start with it off (items drop like in vanilla); saves made with earlier versions of the mod start with it on.</ShamblerArms_KeepGearThisSaveTip>
+  <ShamblerArms_KeepGearPerSave>Keeping gear is set per save: load a game to change it. New games drop items like in vanilla; saves made with earlier versions of the mod keep the old behaviour.</ShamblerArms_KeepGearPerSave>
   <ShamblerArms_KeepGearDetails>When gear is kept in a save:</ShamblerArms_KeepGearDetails>
   <ShamblerArms_KeepEquipmentOnDeath>Killed pawns keep their weapon</ShamblerArms_KeepEquipmentOnDeath>
   <ShamblerArms_KeepInventoryOnDeath>Killed pawns keep their inventory</ShamblerArms_KeepInventoryOnDeath>
@@ -17,7 +17,7 @@
   <ShamblerArms_IntellectSpread>Spread: ±{0}</ShamblerArms_IntellectSpread>
   <ShamblerArms_IntellectSpreadTip>Each shambler gets a random value within level ± spread. Applies to shamblers raised from now on.</ShamblerArms_IntellectSpreadTip>
   <ShamblerArms_IntellectRange>New shamblers: {0} to {1}</ShamblerArms_IntellectRange>
-  <ShamblerArms_TierHelp>Below 25%: mindless, drops its weapon. 25%+: brawler, keeps melee weapons and picks up its own dropped one. 50%+: gunner, also picks up its own firearm, shoots from short range. 75%+: tactician, uses cover and picks up the best weapon on its way.</ShamblerArms_TierHelp>
+  <ShamblerArms_TierHelp>Below 25%: mindless, drops its weapon. 25%+: brawler, keeps melee weapons and picks up its own dropped one. 50%+: gunner, picks up its own weapon of any kind, shoots from short range. 75%+: tactician, uses cover and picks up the best weapon on its way.</ShamblerArms_TierHelp>
   <ShamblerArms_PickupRadius>Weapon search radius: {0} cells</ShamblerArms_PickupRadius>
   <ShamblerArms_PickupRadiusTip>Tacticians pick up the best weapon within this radius, brawlers and gunners only their own. Reduced in proportion to sight: damaged or missing eyes see less, a blind shambler picks up nothing.</ShamblerArms_PickupRadiusTip>
   <ShamblerArms_HandsHelp>A shambler needs a working arm with a hand to hold a weapon, and two for two-handed weapons (rifles, bows, spears, hammers). Without enough hands it drops the weapon when it rises, won't pick one up, and drops the weapon it holds if it loses an arm or hand in combat.</ShamblerArms_HandsHelp>
