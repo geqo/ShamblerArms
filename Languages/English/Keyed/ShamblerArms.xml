@@ -3,7 +3,7 @@
   <ShamblerArms_KeepGearHeader>Dead and downed pawns</ShamblerArms_KeepGearHeader>
   <ShamblerArms_KeepGearThisSave>Keep gear on dead and downed pawns in this save</ShamblerArms_KeepGearThisSave>
   <ShamblerArms_KeepGearThisSaveTip>Stored in the save. New games and saves the mod is added to start with it off (items drop like in vanilla); saves made with earlier versions of the mod start with it on.</ShamblerArms_KeepGearThisSaveTip>
-  <ShamblerArms_KeepGearPerSave>Keeping gear is set per save: load a game to change it. New games drop items like in vanilla; saves made with earlier versions of the mod keep the old behaviour.</ShamblerArms_KeepGearPerSave>
+  <ShamblerArms_KeepGearPerSave>Keeping gear is set per save: load a game to change it. New games and saves the mod is added to drop items like in vanilla; saves made with earlier versions of the mod keep the old behaviour.</ShamblerArms_KeepGearPerSave>
   <ShamblerArms_KeepGearDetails>When gear is kept in a save:</ShamblerArms_KeepGearDetails>
   <ShamblerArms_KeepEquipmentOnDeath>Killed pawns keep their weapon</ShamblerArms_KeepEquipmentOnDeath>
   <ShamblerArms_KeepInventoryOnDeath>Killed pawns keep their inventory</ShamblerArms_KeepInventoryOnDeath>

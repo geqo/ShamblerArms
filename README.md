@@ -9,11 +9,11 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 1. **Dead and downed pawns can keep their gear (per save).** New games, and saves the mod is
    added to, drop items like vanilla. Saves made with earlier versions of the mod keep the old
-   behaviour: weapons and inventory stay on the pawn or corpse. The toggle is stored in the save and shown in the mod settings while a
-   game is loaded; four more toggles (all on by default) fine-tune it for saves where it is on.
-   Whatever the pawn was carrying in its hands still falls. Use the vanilla Strip order to take
-   the gear off. If you want gear to stay on bodies in a new game, turn the toggle on or use
-   Non Uno Pinata.
+   behaviour: weapons and inventory stay on the pawn or corpse. The toggle is stored in the save
+   and shown in the mod settings while a game is loaded; four more toggles (all on by default)
+   fine-tune it for saves where it is on. Whatever the pawn was carrying in its hands still
+   falls. Use the vanilla Strip order to take the gear off. If you want gear to stay on bodies
+   in a new game, turn the toggle on or use Non Uno Pinata.
    Vanilla behaviour is kept for gladiator duels (the ritual needs the loser's weapon to drop),
    pawns in bed, `destroyGearOnDrop` pawn kinds, and pawns inside containers or off the map.
    If **Non Uno Pinata** is active, this whole part is switched off (its patches are not applied).
@@ -32,7 +32,8 @@ The shambler part needs the Anomaly DLC. Available in English and Russian.
 
 Tier thresholds and consciousness bonuses live in `Defs/HediffDefs/ShamblerIntellect.xml`.
 A gunner with a firearm and no firing position charges into melee instead of wandering off.
-Player-owned shamblers don't take weapons from stockpiles or forbidden ones, except their own dropped weapon.
+Player-owned shamblers don't take weapons from stockpiles, nor forbidden ones (except their own
+dropped weapon).
 
 **Weapon pickup.** A tactician takes the best weapon within the radius, not the closest one:
 a firearm beats a melee weapon, and between equals the closer one wins. Brawlers and gunners

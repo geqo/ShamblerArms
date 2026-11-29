@@ -30,7 +30,11 @@ namespace ShamblerArms
         private static bool SavedWithThisMod()
         {
             List<string> ids = ScribeMetaHeaderUtility.loadedModIdsList;
-            return ids != null && ids.Any(id => string.Equals(id, ShamblerArmsMod.PackageId, StringComparison.OrdinalIgnoreCase));
+            string local = ShamblerArmsMod.PackageIdNonUnique;
+            string steam = local + ModMetaData.SteamModPostfix;
+            return ids != null && ids.Any(id =>
+                string.Equals(id, local, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(id, steam, StringComparison.OrdinalIgnoreCase));
         }
 
         public static ShamblerArmsGameComponent Instance => Current.Game?.GetComponent<ShamblerArmsGameComponent>();
@@ -53,7 +57,7 @@ namespace ShamblerArms
         public override void ExposeData()
         {
             if (Scribe.mode == LoadSaveMode.Saving)
-                droppedWeapons.RemoveAll(kv => kv.Key == null || kv.Key.Discarded || kv.Value == null || !kv.Value.Spawned);
+                droppedWeapons.RemoveAll(kv => kv.Key == null || kv.Key.Discarded || kv.Value == null || kv.Value.Destroyed);
 
             Scribe_Values.Look(ref keepGear, "keepGear", true, forceSave: true);
             Scribe_Collections.Look(ref droppedWeapons, "droppedWeapons", LookMode.Reference, LookMode.Reference, ref tmpPawns, ref tmpWeapons, saveDestroyedKeys: true);

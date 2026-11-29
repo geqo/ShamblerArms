@@ -3,7 +3,7 @@
   <ShamblerArms_KeepGearHeader>Погибшие и недееспособные</ShamblerArms_KeepGearHeader>
   <ShamblerArms_KeepGearThisSave>В этом сохранении погибшие и недееспособные не роняют вещи</ShamblerArms_KeepGearThisSave>
   <ShamblerArms_KeepGearThisSaveTip>Хранится в сохранении. В новых играх и в сохранениях, куда мод добавлен позже, выключено (вещи выпадают как в ванили), в сохранениях, сделанных на прежних версиях мода, — включено.</ShamblerArms_KeepGearThisSaveTip>
-  <ShamblerArms_KeepGearPerSave>Выпадение вещей настраивается отдельно для каждой игры — загрузите сохранение, чтобы изменить. В новых играх вещи выпадают как в ванили, в сохранениях с прежних версий мода всё работает по-старому.</ShamblerArms_KeepGearPerSave>
+  <ShamblerArms_KeepGearPerSave>Выпадение вещей настраивается отдельно для каждой игры — загрузите сохранение, чтобы изменить. В новых играх и в сохранениях, куда мод добавлен позже, вещи выпадают как в ванили, в сохранениях, сделанных на прежних версиях мода, всё работает по-старому.</ShamblerArms_KeepGearPerSave>
   <ShamblerArms_KeepGearDetails>Если в сохранении вещи не выпадают:</ShamblerArms_KeepGearDetails>
   <ShamblerArms_KeepEquipmentOnDeath>Погибшие не роняют оружие</ShamblerArms_KeepEquipmentOnDeath>
   <ShamblerArms_KeepInventoryOnDeath>Погибшие не роняют инвентарь</ShamblerArms_KeepInventoryOnDeath>

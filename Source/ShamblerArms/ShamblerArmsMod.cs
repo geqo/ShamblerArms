@@ -11,7 +11,8 @@ namespace ShamblerArms
 
         public static ShamblerArmsSettings Settings { get; private set; }
 
-        public static string PackageId { get; private set; }
+        /// <summary>Lowercase packageId without the Steam copy's postfix.</summary>
+        public static string PackageIdNonUnique { get; private set; }
 
         /// <summary>
         /// Our own "don't drop" logic runs only when Non Uno Pinata is not active;
@@ -22,7 +23,7 @@ namespace ShamblerArms
         public ShamblerArmsMod(ModContentPack content) : base(content)
         {
             Settings = GetSettings<ShamblerArmsSettings>();
-            PackageId = content.PackageId;
+            PackageIdNonUnique = content.ModMetaData?.PackageIdNonUnique ?? content.PackageId;
             OwnKeepGearActive = !ModsConfig.IsActive(NonUnoPinataId);
 
             new Harmony("geqo.ShamblerArms").PatchAll(Assembly.GetExecutingAssembly());
